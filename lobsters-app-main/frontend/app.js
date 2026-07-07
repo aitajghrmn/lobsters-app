@@ -183,7 +183,15 @@ function buildPostHTML(post, rank) {
  *     postListEl.innerHTML = html;
  */
 function renderPosts(posts) {
-  // Remove this line and write your implementation
+  if (posts.length === 0){
+    setStateMessage("No posts found. Has the pipeline been run yet?")
+    return
+
+  }
+  setStateMessage("")
+
+  const html = posts.map((post, index)=> buildPostHTML(post, index + 1)).join("")
+  postListEl.innerHTML = html
 }
 
 // ─────────────────────────────────────────────
