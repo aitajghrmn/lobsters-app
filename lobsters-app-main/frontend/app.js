@@ -56,6 +56,22 @@ function formatDate(unixSeconds) {
  * @param {boolean} isError
  */
 function setStateMessage(text, isError = false) {
+  stateMessageEl.textContent = text;
+
+  if(isError){
+    stateMessageEl.classList.add("error")
+  }else{
+    stateMessageEl.classList.remove("error")
+  }
+
+  if (text === "") {
+    stateMessageEl.style.display = "none"
+
+    
+  } else {
+    stateMessageEl.style.display = ""
+    
+  }
   // TODO:
   //   - Set stateMessageEl.textContent = text
   //   - If isError is true, add the "error" CSS class to stateMessageEl
