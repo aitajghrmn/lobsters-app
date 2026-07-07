@@ -183,15 +183,16 @@ function buildPostHTML(post, rank) {
  *     postListEl.innerHTML = html;
  */
 function renderPosts(posts) {
-  if (posts.length === 0){
-    setStateMessage("No posts found. Has the pipeline been run yet?")
-    return
-
+  if (posts.length === 0) {
+    setStateMessage("No posts found. Has the pipeline been run yet?");
+    return;
   }
-  setStateMessage("")
+  setStateMessage("");
 
-  const html = posts.map((post, index)=> buildPostHTML(post, index + 1)).join("")
-  postListEl.innerHTML = html
+  const html = posts
+    .map((post, index) => buildPostHTML(post, index + 1))
+    .join("");
+  postListEl.innerHTML = html;
 }
 
 // ─────────────────────────────────────────────
@@ -247,7 +248,29 @@ function renderPosts(posts) {
  *   }
  */
 async function fetchTopPosts() {
-  // Remove this line and write your implementation
+  setStateMessage("Loading posts...");
+
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/posts/top?limit=10`);
+
+    if (!response.ok) {
+      throw new Error(`Server responded with status ${response.status}`);
+    }
+      const result = await response.json();
+
+      if (result.success) {
+        renderPosts(result.data);
+      } else {
+        setStateMessage(result.error || "Somthnig went wrong", true);
+      }
+    }
+   catch (error) {
+    console.error(error);
+    setStateMessage(
+      "Could not reach the api. Is the backend server running on port 5000?",
+      true,
+    );
+  }
 }
 
 // ─────────────────────────────────────────────
