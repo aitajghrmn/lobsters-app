@@ -45,7 +45,11 @@ const stateMessageEl = document.getElementById("state-message");
  */
 function formatDate(unixSeconds) {
   const date = new Date(unixSeconds * 1000);
-  return date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  return date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
 }
 
 /**
@@ -58,19 +62,16 @@ function formatDate(unixSeconds) {
 function setStateMessage(text, isError = false) {
   stateMessageEl.textContent = text;
 
-  if(isError){
-    stateMessageEl.classList.add("error")
-  }else{
-    stateMessageEl.classList.remove("error")
+  if (isError) {
+    stateMessageEl.classList.add("error");
+  } else {
+    stateMessageEl.classList.remove("error");
   }
 
   if (text === "") {
-    stateMessageEl.style.display = "none"
-
-    
+    stateMessageEl.style.display = "none";
   } else {
-    stateMessageEl.style.display = ""
-    
+    stateMessageEl.style.display = "";
   }
   // TODO:
   //   - Set stateMessageEl.textContent = text
@@ -140,7 +141,24 @@ function setStateMessage(text, isError = false) {
  *     - Use formatDate(post.created_utc) for a readable date.
  */
 function buildPostHTML(post, rank) {
-  // Remove this line and write your return statement
+  return `
+    <li class="post-item">
+      <div class="post-rank">${rank}</div>
+      <div class="post-body">
+        <a class="post-title" href="${post.url}" target="_blank" rel="noopener">
+          ${post.title}
+        </a>
+        <div class="post-meta">
+          <span>${post.score} points</span>
+          <span>by ${post.author}</span>
+          <span>${formatDate(post.created_utc)}</span>
+          <a href="${post.permalink}" target="_blank" rel="noopener">
+            ${post.num_comments} comments
+          </a>
+        </div>
+      </div>
+    </li>
+  `;
 }
 
 /**
