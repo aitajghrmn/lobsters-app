@@ -31,10 +31,7 @@ your app, even though it isn't strictly required.
 
 import requests
 
-# Good practice: always identify your app with a descriptive User-Agent,
-# even for APIs that don't strictly require one.
 USER_AGENT = "python:lobsters-top-posts-student-project:v1.0 (by /u/your_username_here)"
-
 LOBSTERS_HOTTEST_URL = "https://lobste.rs/hottest.json"
 
 
@@ -59,31 +56,8 @@ def fetch_top_posts_raw(limit: int = 10) -> list:
 
     Raises:
         requests.HTTPError: If Lobsters responds with an error status code.
-
-    TODO:
-        - Build a `headers` dict: {"User-Agent": USER_AGENT}
-        - Call requests.get(LOBSTERS_HOTTEST_URL, headers=headers, timeout=10)
-        - Call response.raise_for_status() to raise an error on bad status codes
-        - Return response.json()
-
-    HINT: Lobsters' JSON shape looks like this (simplified, one story):
-        [
-          {
-            "short_id": "xacdsk",
-            "title": "Secret EU law threatens Internet security",
-            "url": "https://last-chance-for-eidas.org/",
-            "score": 32,
-            "comment_count": 16,
-            "comments_url": "https://lobste.rs/s/xacdsk/secret_eu_law...",
-            "created_at": "2023-11-02T03:47:05.000-05:00",
-            "submitter_user": { "username": "galadran", ... },
-            "tags": ["browsers", "cryptography"]
-          },
-          { ... },
-          ...
-        ]
-        It's a flat list — no nested wrapper object to dig through.
-        You don't need to unpack anything here — that's Layer 2's job.
-        Just return the whole raw list.
     """
-    pass  # Remove this line when you implement the function
+    headers = {"User-Agent": USER_AGENT}
+    response = requests.get(LOBSTERS_HOTTEST_URL, headers=headers, timeout=10)
+    response.raise_for_status()
+    return response.json()
